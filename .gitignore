@@ -1,0 +1,18 @@
+*.md
+*.txt
+
+# Model weights
+*.pt
+*.zip
+runs/
+AI/data/
+
+# Node
+node_modules/
+.env
+
+# Python
+__pycache__/
+*.pyc
+myenv/
+venv/
