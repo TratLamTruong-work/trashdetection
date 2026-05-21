@@ -1,5 +1,6 @@
 import QRCode from "../schemas/qrCode.js";
 import User from "../schemas/user.js";
+import PointTransaction from "../schemas/pointTransaction.js";
 import crypto from "crypto";
 
 const POINTS_PER_SCAN = 5;
@@ -85,6 +86,17 @@ export const scanQRCode = async (req, res) => {
     qrCode.usedBy = userId;
     qrCode.usedAt = new Date();
     await qrCode.save();
+
+    await PointTransaction.create({
+      userId,
+      qrCodeId: qrCode._id,
+      type: "earn",
+      method: "qr_scan",
+      points: qrCode.points,
+      prevPoint: prevPoints,
+      currentPoint: user.points,
+      status: "completed",
+    });
 
     res.json({
       success: true,
