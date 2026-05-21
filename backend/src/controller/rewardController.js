@@ -1,6 +1,7 @@
 import DefaultItem from "../schemas/defaultItem.js";
 import TradeHistory from "../schemas/tradeHistory.js";
 import User from "../schemas/user.js";
+import PointTransaction from "../schemas/pointTransaction.js";
 
 export const getAllRewards = async (req, res) => {
   try {
@@ -108,6 +109,17 @@ export const tradeReward = async (req, res) => {
     });
 
     await tradeHistory.save();
+
+    await PointTransaction.create({
+      userId: user._id,
+      itemId: item._id,
+      type: "spend",
+      method: "redeem",
+      points: totalPointsNeeded,
+      prevPoint: prevPoint,
+      currentPoint: user.points,
+      status: "completed",
+    });
 
     res.json({
       success: true,
