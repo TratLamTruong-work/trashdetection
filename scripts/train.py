@@ -6,13 +6,13 @@ import argparse
 def train_model(resume=False, model_size="m"):
     # Model selection
     model_variants = {
-        "n": "yolov8n.pt",  # Nano - fastest, least accurate
-        "s": "yolov8s.pt",  # Small
-        "m": "yolov8m.pt",  # Medium - best balance for RTX 4060
-        "l": "yolov8l.pt",  # Large - may need batch 16
+        "n": "yolov11n.pt",  
+        "s": "yolov11s.pt",  
+        "m": "yolov11m.pt", 
+        "l": "yolov11l.pt",  
     }
 
-    model_name = model_variants.get(model_size, "yolov8m.pt")
+    model_name = model_variants.get(model_size, "yolov11n.pt")
 
     if resume:
         # Resume from last checkpoint

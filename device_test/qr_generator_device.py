@@ -2,7 +2,7 @@ import requests
 import qrcode
 from PIL import Image
 
-BASE_URL = "https://estate-judgingly-garlic.ngrok-free.dev/api" 
+BASE_URL = "https://trashdetection-p2yu.onrender.com/api" 
 
 def generate_qr():
     r = requests.post(f"{BASE_URL}/qr/generate")
