@@ -11,6 +11,10 @@ const pointTransactionSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "QRCode",
     },
+    itemId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "DefaultItem",
+    },
     type: {
       type: String,
       enum: ["earn", "spend"],
